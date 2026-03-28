@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scatter Plot Interactive</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="panel">
+      <h1>Scatter Plot Interactive</h1>
+      <p>Enter values, label the axes, then choose how to connect the plotted <strong>X</strong> marks.</p>
+    </header>
+
+    <section class="panel controls">
+      <div class="meta-grid">
+        <label>
+          Graph Title
+          <input id="graphTitle" type="text" />
+        </label>
+        <label>
+          X-Axis Name
+          <input id="xAxisName" type="text" />
+        </label>
+        <label>
+          Y-Axis Name
+          <input id="yAxisName" type="text" />
+        </label>
+      </div>
+
+      <div class="join-options">
+        <span class="join-label">Join Option</span>
+        <label><input type="radio" name="joinMode" value="manual" checked /> Click X marks manually</label>
+        <label><input type="radio" name="joinMode" value="curve" /> Curve</label>
+        <label><input type="radio" name="joinMode" value="bestFitLine" /> Best fit line</label>
+        <label><input type="radio" name="joinMode" value="bestFitCurve" /> Best fit curve</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>X Values</th>
+              <th>Y Values</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="dataBody"></tbody>
+        </table>
+      </div>
+
+      <div class="button-row">
+        <button id="addRowBtn" type="button">Add Row</button>
+        <button id="plotBtn" type="button">Plot Graph</button>
+        <button id="applyJoinBtn" type="button">Apply Join Option</button>
+        <button id="toggleGridBtn" type="button" class="secondary">Gridlines: On</button>
+        <button id="resetLinesBtn" type="button">Reset Joined Lines</button>
+        <button id="clearAllBtn" type="button" class="danger">Clear All</button>
+      </div>
+
+      <div id="message" class="message" aria-live="polite"></div>
+    </section>
+
+    <section class="panel chart-panel">
+      <canvas id="chartCanvas" width="900" height="620"></canvas>
+      <div class="instructions">
+        <strong>Modes:</strong> Manual mode lets students tap each <strong>X</strong>. Curve draws a smooth connecting curve. Best fit line draws a straight regression line. Best fit curve draws a quadratic trendline.
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
